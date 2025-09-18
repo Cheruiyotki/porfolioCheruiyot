@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}About Me{% endblock %}
+
+{% block content %}
+<section class="about-section">
+    <div class="container">
+        <h2 class="section-title">About Me</h2>
+        
+        <div class="about-content">
+            <div class="about-text">
+                <p>Hi, I'm Wilborn Kipkoech — a passionate Full Stack Developer and aspiring Tech Entrepreneur with a solid foundation in JavaScript, Python, and UI/UX design. I specialize in building modern, scalable web applications using technologies like React, Next.js, Django, Flask, and Node.js, with a keen focus on both frontend elegance and backend reliability.</p>
+                
+                <p>With a background in telecommunications engineering, I blend technical insight with practical problem-solving, creating solutions that bridge real-world challenges and innovative tech. I've worked on projects ranging from messaging apps and e-commerce platforms to AI/IoT-based systems and payment gateways that integrate mobile money (like M-Pesa), PayPal, and crypto.</p>
+                
+                <p>Currently, I'm building tools and platforms that empower people across Africa — with special focus on fintech, automation, and ethical AI. I enjoy solving problems, working with forward-thinking teams, and turning ambitious ideas into reality. Let's build something impactful.</p>
+                
+                <h3>My Skills</h3>
+                <div class="skills-grid">
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">HTML5</span>
+                    <span class="skill-tag">CSS3</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Flask</span>
+                    <span class="skill-tag">SEO</span>
+                    <span class="skill-tag">Responsive Design</span>
+                    <span class="skill-tag">Git</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">Next.js</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">Django</span>
+                </div>
+            </div>
+            
+            <!-- Testimonials Section -->
+            <div class="testimonials-section">
+                <h3>What People Say</h3>
+                
+                <section class="container"> 
+                <div class="testimonials-grid">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "Excellent work on our e-commerce project! Wilborn delivered ahead of schedule with perfect implementation."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-name">Jane Smith</div>
+                            <div class="author-role">Senior Developer at TechCorp</div>
+                            <div class="testimonial-rating">★★★★★</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "Wilborn's payment gateway integration saved us weeks of development time. Highly recommended for fintech projects."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-name">Michael Ochieng</div>
+                            <div class="author-role">CTO at Fintech Kenya</div>
+                            <div class="testimonial-rating">★★★★★</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "Exceptional understanding of both frontend and backend. Transformed our AI project's user interface completely."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-name">Amina Mohamed</div>
+                            <div class="author-role">Product Lead at AI Labs Africa</div>
+                            <div class="testimonial-rating">★★★★☆</div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Testimonials from Database -->
+                    {% for testimonial in testimonials %}
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "{{ testimonial.content }}"
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-name">{{ testimonial.name }}</div>
+                            {% if testimonial.role %}
+                            <div class="author-role">{{ testimonial.role }}</div>
+                            {% endif %}
+                            <div class="testimonial-rating">
+                                {% for i in range(5) %}
+                                    {% if i < testimonial.rating %}
+                                        ★
+                                    {% else %}
+                                        ☆
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                </section>
+            </div>
+            
+            <!-- Feedback Form Section -->
+            <div class="feedback-form-section">
+                <h3>Share Your Experience</h3>
+                
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                
+                <form id="feedback-form" method="POST" action="{{ url_for('submit_feedback') }}">
+                    <div class="form-group">
+                        <label for="feedback-name">Your Name</label>
+                        <input type="text" id="feedback-name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="feedback-role">Your Position/Company</label>
+                        <input type="text" id="feedback-role" name="role">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="feedback-message">Your Feedback</label>
+                        <textarea id="feedback-message" name="message" required placeholder="Share your experience working with me..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Rating</label>
+                        <div class="rating-stars">
+                            <input type="radio" id="star5" name="rating" value="5" required>
+                            <label for="star5" title="Excellent">★</label>
+                            <input type="radio" id="star4" name="rating" value="4">
+                            <label for="star4" title="Very Good">★</label>
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3" title="Good">★</label>
+                            <input type="radio" id="star2" name="rating" value="2">
+                            <label for="star2" title="Fair">★</label>
+                            <input type="radio" id="star1" name="rating" value="1">
+                            <label for="star1" title="Poor">★</label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn">Submit Feedback</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

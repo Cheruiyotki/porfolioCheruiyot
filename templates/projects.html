@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}My Projects{% endblock %}
+
+{% block content %}
+<section class="projects-section">
+    <div class="container">
+        <h2 class="section-title">My Projects</h2>
+        
+        <div class="projects-grid">
+            {% for project in projects %}
+            <div class="project-card">
+                <img src="{{ project.image_url or url_for('static', filename='images/default-project.jpg') }}" alt="{{ project.title }}" class="project-img">
+                <div class="project-content">
+                    <h3 class="project-title">{{ project.title }}</h3>
+                    <p class="project-description">{{ project.description }}</p>
+                    <div class="project-links">
+                        <a href="{{ project.project_url }}" target="_blank" class="project-link">View Project</a>
+                        <a href="{{ project.code_url or project.project_url }}" target="_blank" class="project-link">View Code</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
